@@ -1,0 +1,15 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { studio, menu, notes } from "../data/studio";
+---
+<footer class="footer" data-footer>
+  <div class="container footer__row">
+    <a class="footer__name" href="#top">{studio.name}</a>
+    {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+    <FutureLink note={notes.page} align="end">Політика конфіденційності</FutureLink>
+  </div>
+</footer>
+<div class="callbar" data-rec="X-R010" role="region" aria-label="Швидкий звʼязок">
+  <a class="callbar__call" href={studio.phoneHref}>Зателефонувати</a>
+  <a class="callbar__ig" href={studio.instagram} target="_blank" rel="noopener">Instagram</a>
+</div>

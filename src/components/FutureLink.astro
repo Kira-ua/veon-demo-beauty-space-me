@@ -1,0 +1,10 @@
+---
+// Сторінка або функція, якої в демо ще немає: неактивний текст із підказкою, без href.
+interface Props { note: string; class?: string; align?: "start" | "end"; }
+const { note, class: cls, align = "start" } = Astro.props;
+---
+<span class:list={["future-link", `future-link--${align}`, cls]} role="link" aria-disabled="true" tabindex="0">
+  <span class="future-link__text"><slot /></span>
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>

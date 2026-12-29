@@ -1,0 +1,41 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PriceTable from "./PriceTable.astro";
+import Section from "./Section.astro";
+import { directions } from "../data/services";
+import { studio, notes } from "../data/studio";
+---
+<Section id="poslugy" class="services" rec="X-R003,X-R004">
+  <div class="tabs" data-tabs role="group" aria-label="Напрями послуг">
+    {directions.map((d, i) => <a class:list={["tab", i === 0 && "is-active"]} href={`#${d.id}`} id={`tab-${d.id}`}>{d.tab}</a>)}
+  </div>
+  <div class="container">
+    {directions.map((d, i) => (
+      <div class:list={["panel", (d.rows?.length ?? 0) < 3 && "panel--short", i === 0 && "is-active"]} id={d.id} data-panel>
+        <h2>{d.title}</h2>
+        <div class="panel__grid">
+          <div class="lead-box">
+            <div class="lead">
+              <h3>{d.lead.name}</h3>
+              <div class="lead__prices">
+                {d.lead.prices.map((p) => (
+                  <p>{p.from && <span class="lead__from">від </span>}<b>{p.value}</b> <span>{p.note}</span></p>
+                ))}
+              </div>
+              <p class="lead__time">{d.lead.time}</p>
+            </div>
+          </div>
+          <div class="panel__side">
+            {d.rows && <PriceTable rows={d.rows} label={`${d.tab}: інші послуги`} />}
+            {d.rows && <p class="panel__note">Ціни вказано у гривнях.</p>}
+            {d.ask && <p class="panel__ask">{d.ask}</p>}
+            <p class="panel__links">
+              <a class="link" href={studio.phoneHref}>{d.ask ? studio.phoneShort : "Зателефонувати"}</a>
+              {d.rows && <FutureLink note={notes.page}>Усі послуги з цінами</FutureLink>}
+            </p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

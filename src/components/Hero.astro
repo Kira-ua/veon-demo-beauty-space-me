@@ -1,0 +1,35 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Palette from "./Palette.astro";
+import Section from "./Section.astro";
+import { polishes } from "../data/polishes";
+import { studio, notes } from "../data/studio";
+
+const [start, ...rest] = polishes;
+const img = { formats: ["avif", "webp"] as ("avif" | "webp")[], widths: [480, 720, 960, 1440], sizes: "(min-width: 1024px) 62vw, 100vw", quality: 55 };
+const pos = (p: (typeof polishes)[number]) => `--pos:${p.pos};--pos-m:${p.posM}`;
+---
+<Section id="top" class="hero" rec="X-R001,X-R002,X-R014,E-R002,E-R003,E-R004,E-R005,A-R006">
+  <div class="stroke" data-stroke aria-hidden="true"></div>
+  <div class="hero__grid">
+    <h1 class="hero__title"><span class="hero__l1">Манікюр у Львові,</span> <span class="hero__l2">де колір обираєш ти</span></h1>
+    <div class="hero__photo" data-hero-photo>
+      <Picture src={start.photo} alt={start.alt} {...img} loading="eager" decoding="sync" fetchpriority="high" pictureAttributes={{ style: pos(start), "data-photo": start.key }} />
+    </div>
+    <div class="hero__copy">
+      <p>Beauty Space ME — студія манікюру, педикюру, вій і брів на вул. Івана Огієнка, 11.</p>
+      <p class="hero__actions">
+        <a class="btn" href={studio.phoneHref}>Зателефонувати</a>
+        <FutureLink note={notes.booking}>Онлайн-запис</FutureLink>
+      </p>
+      <p class="hero__facts"><span>Щодня 09:00–20:00</span> <span>149 оцінок, середня — 5</span></p>
+    </div>
+    <Palette class="hero__palette" label />
+  </div>
+  {rest.map((p) => (
+    <template data-photo-template={p.key}>
+      <Picture src={p.photo} alt={p.alt} {...img} loading="eager" decoding="async" pictureAttributes={{ style: pos(p), "data-photo": p.key }} />
+    </template>
+  ))}
+</Section>

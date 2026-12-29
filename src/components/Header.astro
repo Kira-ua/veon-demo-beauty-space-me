@@ -1,0 +1,20 @@
+---
+import logo from "../assets/logo.webp";
+import { studio, menu } from "../data/studio";
+---
+<header class="header">
+  <div class="container header__row">
+    <a class="brand" href="#top"><img src={logo.src} alt="" width="56" height="57" />{studio.name}</a>
+    <nav class="header__nav" aria-label="Головне меню">
+      {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+    </nav>
+    <a class="header__phone" href={studio.phoneHref}>{studio.phoneFull}</a>
+    <details class="menu" data-menu>
+      <summary aria-label="Меню"><span class="menu__icon" aria-hidden="true"></span></summary>
+      <nav class="menu__panel" aria-label="Меню">
+        {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+        <a class="menu__phone" href={studio.phoneHref}>{studio.phoneFull}</a>
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,31 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { pairs } from "../data/polishes";
+import { notes } from "../data/studio";
+---
+<Section id="roboty" class="works" rec="X-R012">
+  <div class="container works__head">
+    <h2>Шість робіт, шість кольорів</h2>
+  </div>
+  <div class="strip" data-strip role="region" aria-label="Роботи студії" tabindex="0">
+    {pairs.map((pair) => (
+      <div class="pair" data-pair>
+        {pair.map((p) => (
+          <figure>
+            <Picture src={p.photo} alt={p.alt} formats={["avif", "webp"]} widths={[360, 620, 960, 1240]} sizes="(min-width: 1024px) 620px, 360px" quality={55} loading="lazy" decoding="sync" pictureAttributes={{ style: `--pos:${p.work};--pos-m:${p.workM}` }} />
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="container works__foot">
+    <div class="works__nav">
+      <button type="button" class="arrow" data-step="-1" aria-label="Попередні роботи" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" /></svg></button>
+      <button type="button" class="arrow" data-step="1" aria-label="Наступні роботи" aria-disabled="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></button>
+    </div>
+    <FutureLink note={notes.page} align="end">Усі роботи</FutureLink>
+  </div>
+</Section>

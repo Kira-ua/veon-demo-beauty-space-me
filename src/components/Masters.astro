@@ -1,0 +1,32 @@
+---
+import Section from "./Section.astro";
+// Орфографію авторок відгуків збережено.
+const masters = [
+  { name: "Олена", does: "Манікюр і педикюр", quotes: [
+    { text: "Дуже задоволена як працює майстер Олена. Уважна, акуратна, віддана своїй роботі! Приємна, комфортна атмосфера в салоні! Рекомендую! Найкраща", by: "Маріна, 02.12.2026" },
+    { text: "Дуже задоволена обслуговуванням", by: "Катерина, 16.11.2026" },
+  ] },
+  { name: "Марʼяна", does: "Манікюр, педикюр, ламінування вій", quotes: [
+    { text: "Приємна атмосфера. Дякую Марьяні. Якісна робота.", by: "Юлія, 02.12.2026" },
+  ] },
+];
+---
+<Section id="maistry" class="masters" rec="X-R008,X-R011">
+  <div class="container">
+    <div class="masters__head">
+      <h2>149 оцінок, <br />середня — 5</h2>
+      <p>Оцінки з онлайн-запису студії в Bookon.</p>
+    </div>
+    {masters.map((m) => (
+      <div class:list={["master", m.quotes.length === 1 && "master--base"]}>
+        <h3>{m.name}</h3>
+        <div class="master__text">
+          <p class="master__does">{m.does}</p>
+          {m.quotes.map((q) => (
+            <figure class="quote"><blockquote>«{q.text}»</blockquote><figcaption>{q.by}</figcaption></figure>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

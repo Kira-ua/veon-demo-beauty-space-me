@@ -1,0 +1,18 @@
+---
+import { polishes } from "../data/polishes";
+interface Props { class?: string; label?: boolean; }
+const { class: cls, label = false } = Astro.props;
+---
+<div class:list={["palette", cls]} data-palette>
+  <p class="palette__text">
+    {label && <span class="palette__hint">Торкнись кольору</span>}
+    <span>Обрано: <span data-picked>{polishes[0].name}</span></span>
+  </p>
+  <div class="palette__nails" role="group" aria-label="Колір сторінки">
+    {polishes.map((p, i) => (
+      <button type="button" class="nail" data-key={p.key} data-name={p.name} aria-pressed={i === 0 ? "true" : "false"} aria-label={p.name}>
+        <img src={p.nail.src} alt="" width="54" height="80" loading={label ? "eager" : "lazy"} decoding="async" />
+      </button>
+    ))}
+  </div>
+</div>

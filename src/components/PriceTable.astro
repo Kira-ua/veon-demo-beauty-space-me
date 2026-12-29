@@ -1,0 +1,27 @@
+---
+// role-атрибути повторюють семантику таблиці: на телефоні рядки стають сіткою, а display скидає її в частині браузерів.
+import type { Row } from "../data/services";
+interface Props { rows: Row[]; label: string; }
+const { rows, label } = Astro.props;
+const levels = rows.some((r) => r.master);
+---
+<table class="price" role="table" aria-label={label}>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Послуга</th>
+      {levels ? <><th scope="col" role="columnheader">Master</th><th scope="col" role="columnheader">Top-master</th></> : <th scope="col" role="columnheader" colspan="2">Ціна</th>}
+      <th scope="col" role="columnheader">Час</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {rows.map((r) => (
+      <tr role="row">
+        <th scope="row" role="rowheader">{r.name}</th>
+        {r.master
+          ? <><td role="cell" class="price__sum">{r.master} <span class="price__level">Master</span></td><td role="cell" class="price__sum">{r.top} <span class="price__level">Top-master</span></td></>
+          : <td role="cell" class="price__sum" colspan="2">{r.only}{r.level && ` ${r.level}`}</td>}
+        <td role="cell" class="price__time">{r.time}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

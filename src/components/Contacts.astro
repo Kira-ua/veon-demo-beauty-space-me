@@ -1,0 +1,21 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Palette from "./Palette.astro";
+import Section from "./Section.astro";
+import { studio, notes } from "../data/studio";
+---
+<Section id="kontakty" class="contacts" rec="X-R002">
+  <div class="stroke" data-stroke aria-hidden="true"></div>
+  <div class="container contacts__in">
+    <div class="contacts__head">
+      <h2>Назви колір, <span class="contacts__keep">а ми знайдемо</span> віконечко</h2>
+      <Palette />
+    </div>
+    <a class="phone" href={studio.phoneHref} aria-label={`Зателефонувати: ${studio.phoneFull}`}>{studio.phoneShort}</a>
+    <div class="contacts__cols">
+      <div><p>Львів, вул. Івана Огієнка, 11</p><a class="link" href={studio.map} target="_blank" rel="noopener">Прокласти маршрут</a></div>
+      <div><p>Щодня 09:00–20:00</p><p>Твій простір відпочинку та краси</p></div>
+      <div><a class="link" href={studio.instagram} target="_blank" rel="noopener">Instagram</a><FutureLink note={notes.booking}>Онлайн-запис</FutureLink></div>
+    </div>
+  </div>
+</Section>

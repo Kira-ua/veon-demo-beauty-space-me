@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Works from "../components/Works.astro";
+import Masters from "../components/Masters.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { studio } from "../data/studio";
+import "../styles/home.css";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "NailSalon",
+  name: studio.name,
+  telephone: "+380684029229",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Івана Огієнка, 11", addressLocality: "Львів", addressCountry: "UA" },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00", closes: "20:00",
+  }],
+  sameAs: [studio.instagram],
+};
+---
+<Base
+  lang="uk"
+  title="Beauty Space ME — студія манікюру у Львові, вул. Огієнка"
+  description="Манікюр, педикюр, вії та брови у Львові на вул. Івана Огієнка, 11. Ціни Master і Top-master, фото робіт, відгуки. Щодня 09:00–20:00."
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Works />
+  <Masters />
+  <Contacts />
+  <Fragment slot="footer"><Footer /><p class="visually-hidden" role="status" data-status></p></Fragment>
+</Base>
+<script>
+  import "../scripts/palette";
+  import "../scripts/tabs";
+  import "../scripts/works";
+  import "../scripts/menu";
+</script>
