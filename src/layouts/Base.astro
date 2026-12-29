@@ -4,6 +4,8 @@ import "../styles/global.css";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
+// Сайт може лежати в папці домену: шляхи до public/ будуємо від BASE_URL.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <!doctype html>
 <html lang={lang}>
@@ -18,8 +20,8 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="uk_UA" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preload" href="/fonts/commissioner-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <link rel="preload" href={`${base}fonts/commissioner-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body>
